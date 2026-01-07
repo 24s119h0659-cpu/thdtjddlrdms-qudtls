@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고소장 (제출용)</title>
+
+<style>
+body {
+    font-family: "Malgun Gothic", Arial, sans-serif;
+    background: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+}
+
+.form-box, .paper {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.form-box {
+    margin-bottom: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+textarea {
+    height: 120px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 18px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.paper {
+    display: none;
+}
+
+.paper-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.section {
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.line {
+    margin-left: 10px;
+}
+
+.footer {
+    margin-top: 50px;
+    text-align: right;
+}
+
+@media print {
+    body {
+        background: none;
+        padding: 0;
+    }
+    .form-box, button {
+        display: none;
+    }
+    .paper {
+        display: block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+    <h1>고소장 작성</h1>
+
+    <label>고소인 성명</label>
+    <input id="p_name">
+
+    <label>주민등록번호</label>
+    <input id="p_id">
+
+    <label>주소</label>
+    <input id="p_addr">
+
+    <label>연락처</label>
+    <input id="p_tel">
+
+    <label>피고소인 성명</label>
+    <input id="d_name">
+
+    <label>피고소인 주소</label>
+    <input id="d_addr">
+
+    <label>죄명</label>
+    <input id="crime">
+
+    <label>고소 사실</label>
+    <textarea id="fact"></textarea>
+
+    <button onclick="makePaper()">제출용 고소장 생성</button>
+    <button onclick="window.print()">인쇄 / PDF 저장</button>
+</div>
+
+<div class="paper" id="paper">
+    <div class="paper-title">고 소 장</div>
+
+    <div class="section">
+        <div class="section-title">수신</div>
+        <div class="line">○○경찰서장 귀하</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">1. 고소인</div>
+        <div class="line">성명: <span id="pp_name"></span></div>
+        <div class="line">주민등록번호: <span id="pp_id"></span></div>
+        <div class="line">주소: <span id="pp_addr"></span></div>
+        <div class="line">연락처: <span id="pp_tel"></span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">2. 피고소인</div>
+        <div class="line">성명: <span id="dd_name"></span></div>
+        <div class="line">주소: <span id="dd_addr"></span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">3. 죄명</div>
+        <div class="line"><span id="ccrime"></span></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">4. 고소 취지</div>
+        <div class="line">
+            피고소인을 위 죄명으로 고소하오니 철저히 수사하여
+            법에 따라 처벌하여 주시기 바랍니다.
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">5. 고소 사실</div>
+        <div class="line" id="ffact"></div>
+    </div>
+
+    <div class="footer">
+        <div id="today"></div>
+        <br>
+        고소인: <span id="sign_name"></span> (서명)
+    </div>
+</div>
+
+<script>
+function makePaper() {
+    document.getElementById("pp_name").innerText = p_name.value;
+    document.getElementById("pp_id").innerText = p_id.value;
+    document.getElementById("pp_addr").innerText = p_addr.value;
+    document.getElementById("pp_tel").innerText = p_tel.value;
+    document.getElementById("dd_name").innerText = d_name.value;
+    document.getElementById("dd_addr").innerText = d_addr.value;
+    document.getElementById("ccrime").innerText = crime.value;
+    document.getElementById("ffact").innerText = fact.value;
+    document.getElementById("sign_name").innerText = p_name.value;
+
+    document.getElementById("today").innerText =
+        new Date().toLocaleDateString("ko-KR");
+
+    document.getElementById("paper").style.display = "block";
+}
+</script>
+
+</body>
+</html>
